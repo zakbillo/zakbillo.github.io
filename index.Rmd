@@ -1,23 +1,35 @@
 ---
 title: "Zakari L. Billo"
-output: 
-  html_document:
-    theme: cosmo
-    includes:
-      in_header: header-fix.html
 ---
 
-<div class="profile-container">
-<div class="profile-image">
-<p><img src="images/zlb%20headshot.jpg" style="width: 260px; height: 260px; object-fit: cover; border-radius: 50%; border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.15);"></p>
-</div>
-<div class="profile-text">
-<p>
+```{=html}
+<section class="intro profile-container" aria-labelledby="name">
+  <h1 class="sr-only" id="name">Zakari L. Billo</h1>
+  <img class="portrait" alt="Zakari Billo" width="260" height="260" src="images/zakari-billo.webp" fetchpriority="high">
+  <div class="profile-text">
+    <p>I’m a biostatistician at the <a href="https://www.publichealth.columbia.edu/research/centers/robert-n-butler-columbia-aging-center">Columbia Aging Center</a> and a Tow Doctoral Scholar in Columbia’s Department of Biostatistics.</p>
+    <div id="research">
+      <p id="interests">My work focuses on <strong>graphical models for causal inference</strong>, with a particular interest in <strong>causal discovery</strong> and <strong>semiparametric estimation</strong>.</p>
+      <p id="networks">With <a href="https://www.publichealth.columbia.edu/profile/daniel-malinsky-phd">Dr. Daniel Malinsky</a> and <a href="https://www.publichealth.columbia.edu/profile/alan-cohen-phd">Dr. Alan Cohen</a>, I study how inflammatory proteins interact as we age. <span id="aging">I also work with <a href="https://www.publichealth.columbia.edu/profile/allison-aiello-phd">Dr. Allison Aiello</a> on how the pace of aging varies across organ systems.</span></p>
+    </div>
+  </div>
+</section>
 
-I am a Epidemiology Master of Public Health candidate (’26) at the **Columbia University Mailman School of Public Health**, applying to Biostatistics PhD programs for Fall 2026. 
-
-My work is on **graphical models** for **causal inference**: **structure learning**, **complex networks**, and **algorithmic fairness**. Interests include aging, neuroscience, cheminformatics, and social bias mitigation. I conduct research under the supervision of **Prof. Daniel Malinsky**.
-
-</p>
-</div>
-</div>
+<section id="now" aria-labelledby="now-title">
+  <h2 id="now-title">Recent news</h2>
+  <ul class="news">
+    <li id="montreal">
+      <time datetime="2026-11">Nov 2026</time>
+      <p>I presented <em>Discordance Across Experts and Populations in Estimation of Causal Inflamm-aging Networks</em> at the <a href="https://event.fourwaves.com/bas2026">Biology of Aging Symposium V</a> in Montréal.</p>
+    </li>
+    <li id="aiello">
+      <time datetime="2026-09">Sep 2026</time>
+      <p>I started as a biostatistician in the <a href="https://www.publichealth.columbia.edu/research-labs/aiello-lab">Aiello Research Group</a>.</p>
+    </li>
+    <li id="mph">
+      <time datetime="2026-05">May 2026</time>
+      <p>I earned my MPH in Epidemiology at Columbia Mailman with a concentration in applied biostatistics and epidemiology.</p>
+    </li>
+  </ul>
+</section>
+```

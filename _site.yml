@@ -1,22 +1,10 @@
-name: "Zakari L. Billo"
+name: "zakari-billo"
 output_dir: "."
-navbar:
-  title: "Zakari L. Billo"
-  left:
-    - text: ""
-      href: ./
-  right:
-    - text: "CV"
-      href: cv.html
-    - icon: fa-github
-      href: https://github.com/zakbillo
-    - icon: fa-envelope-o
-      href: mailto:zlb2008@cumc.columbia.edu
-    - icon: fa-linkedin
-      href: https://www.linkedin.com/in/zakaribillo/
 output:
   html_document:
-    theme: cosmo  
-    css: styles.css
-    includes:
-      after_body: [footer.html, particles.html]
+    template: _layout.html
+    theme: null
+    highlight: null
+    mathjax: null
+    self_contained: false
+    pandoc_args: ["--wrap=none"]

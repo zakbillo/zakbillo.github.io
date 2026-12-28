@@ -1,157 +1,167 @@
-/* 1. Font Imports: Inter (clean UI) and Fira Code (Technical code) */
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600&display=swap');
-
-body {
-  font-family: 'Inter', sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
-  color: #333;
-  /* IMPORTANT: Body background must be subtle for the particles to show on it */
-  background-color: #f5f5f5; 
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter-italic.woff2") format("woff2");font-style:italic;font-display:swap}
+:root {
+  --sans: Inter, system-ui, sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+  --ink:#333;
+  --muted:#626970;
+  --back:#f5f5f5;
+  --bar:#f0f0f0;
+  --bar-edge:#ccc;
+  --paper:rgba(255,255,255,.92);
+  --surface:#fff;
+  --accent:#196ea3;
+  --hover:#0b537e;
+  --tint:#e4f0fa;
+  --line:#e3e5e8;
+  color-scheme:light;
 }
+:root[data-theme="dark"], :root.system-dark:not([data-theme]) {
+  --ink:#e8eaed;
+  --muted:#aeb7c1;
+  --back:#111519;
+  --bar:#1d2228;
+  --bar-edge:#353b41;
+  --paper:rgba(31,36,42,.96);
+  --surface:#1f242a;
+  --accent:#89cdf7;
+  --hover:#b9e3ff;
+  --tint:#273e52;
+  --line:#3b424a;
+  color-scheme:dark;
+}
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-padding-top:78px }
+body { margin:0; color:var(--ink); background:var(--back); font:18px/1.6 var(--sans); -webkit-text-size-adjust:100% }
+p,h1,h2,ul { margin:0 }
+h1,h2 { font-weight:700; line-height:1.3; letter-spacing:-.025em }
+a { color:var(--accent); text-decoration-color:transparent; text-underline-offset:.19em; text-decoration-thickness:1px }
+a:hover { color:var(--hover); text-decoration-color:currentColor }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+button { padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer }
+svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.symbols,.sr-only { width:1px; height:1px; position:absolute; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+html:not(.js) .js-only { display:none }
+.skip { position:fixed; left:10px; top:-12em; padding:6px 14px; background:var(--surface); z-index:5 }
+.skip:focus { top:8px }
 
-/* 2. The Main Paper Sheet (Consolidated Definition) */
+/* Original full-window network and navigation bar */
+#particles-js { position:fixed; inset:0; pointer-events:none }
+#particles-js canvas { display:block; width:100%; height:100% }
+[data-theme="dark"] #particles-js { opacity:.68 }
+.navbar { position:sticky; top:0; background:var(--bar); border-bottom:1px solid var(--bar-edge); box-shadow:0 2px 20px rgba(0,0,0,.08); z-index:3 }
+.navbar-inner,.navbar nav,.navbar a,.navbar button { display:flex; align-items:center }
+.navbar-inner { max-width:1170px; margin:auto; padding:0 15px; justify-content:space-between; gap:6px; min-height:54px }
+.navbar a,.navbar button { color:inherit; justify-content:center; height:54px; min-width:44px; white-space:nowrap; border-bottom:2px solid transparent; padding-top:2px; text-decoration:none }
+.navbar a:hover,.navbar button:hover { color:var(--accent); border-color:currentColor }
+.navbar a:focus-visible,.navbar button:focus-visible { outline-offset:-4px }
+.brand { font-size:19px; letter-spacing:-.015em }
+.cv-link { font-size:17px }
+#search-button { margin-left:10px; gap:6px; padding:0 10px; padding-top:2px }
+#search-button kbd { font:13px var(--sans); color:var(--muted) }
+.sun,[data-theme="dark"] .moon { display:none }
+[data-theme="dark"] .sun { display:block }
+
+/* Portrait, bio and news share the same sheet. */
 .main-container {
-  /* NOTE: The R Markdown HTML output already has a max-width of 940px 
-     defined in an inline style block. We override it here, but removing 
-     !important is better practice. Since the Pandoc-generated inline style 
-     is 940px, we set max-width here to 1000px, which should take effect 
-     due to the cascade/selector specificity. */
-  max-width: 1000px; 
-  margin-left: auto;
-  margin-right: auto;
-  
-  /* Use the generous margins/padding */
-  padding: 60px 80px;        
-  margin-top: 60px;
-  margin-bottom: 60px;
-  
-  /* This is what gives the "paper" sheet look over the particle background */
-  background: rgba(255, 255, 255, 0.92); 
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-  
-  /* fixing the index*/
-  position: relative; 
- /* z-index: 2; /* Any number greater than -1 */
+  max-width:940px;
+  width:calc(100% - 64px);
+  margin:56px auto 60px;
+  padding:60px 80px 32px;
+  background:var(--paper);
+  border-radius:8px;
+  box-shadow:0 10px 30px rgba(0,0,0,.05);
+  position:relative;
+}
+.profile-container { display:flex; align-items:center; gap:50px; margin-bottom:46px }
+.portrait { flex:none; width:260px; height:260px; object-fit:cover; border-radius:50%; border:4px solid var(--surface); box-shadow:0 5px 15px rgba(0,0,0,.15) }
+.profile-text { flex:1; min-width:0 }
+.profile-text p+p,#research { margin-top:16px }
+.profile-text a[href*="/profile/"] { white-space:nowrap }
+#now { border-top:1px solid var(--line); padding-top:30px; font-size:16px }
+#now h2 { font-size:23px; margin-bottom:19px }
+.news { list-style:none; padding:0 }
+.news li { display:grid; grid-template-columns:110px 1fr; gap:14px; align-items:baseline }
+.news li+li { margin-top:14px }
+.news time { font-size:15px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap }
+footer { margin-top:35px; border-top:1px solid var(--line); padding-top:24px; font-size:14px; color:var(--muted); text-align:center }
+.resume h1 { font-size:30px; margin-bottom:16px }
+.resume p { font-size:16px }
+.resume object { border:0; width:100%; height:78vh; display:block; margin-top:22px }
+@media(prefers-reduced-motion:no-preference) {
+  a,button { transition:color .15s,border-color .15s,text-decoration-color .15s }
+  #research:target,main p:target,#aging:target,.news li:target,#now:target h2 { animation:highlight 2.2s ease-out }
+  @keyframes highlight { from,25% { background-color:var(--tint); box-shadow:0 0 0 4px var(--tint) } to { background-color:transparent; box-shadow:0 0 0 4px transparent } }
 }
 
-/* 3. Typography Hierarchy */
-h1, h2, h3, h4 {
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  color: #111;
-  margin-top: 2.5em;         
-  margin-bottom: 1em;      
+/* Search */
+dialog { color:var(--ink); background:var(--surface); border:1px solid var(--line); box-shadow:0 21px 90px rgba(8,19,45,.21); border-radius:17px; padding:0; max-width:calc(100% - 28px); max-height:90dvh; overscroll-behavior:contain }
+dialog::backdrop { background:rgba(19,24,36,.38); backdrop-filter:blur(5px) }
+#search-dialog { width:560px; margin:12vh auto auto; max-height:80dvh }
+.search-box,.search-guide,#results li { display:flex; align-items:center }
+.search-box { padding:18px 21px; gap:14px; border-bottom:1px solid var(--line) }
+.search-box input { background:none; outline:none; border:0; flex:1; min-width:0; font:18px var(--sans); color:var(--ink) }
+.search-box input::placeholder { color:var(--muted) }
+.search-box button { color:var(--muted); font:12px var(--mono); padding:4px 6px; border:1px solid var(--line); border-radius:5px }
+#results { padding:8px; margin:0; list-style:none; overflow:auto; max-height:min(51dvh,380px); overscroll-behavior:contain }
+#results:empty { display:none }
+#results li { padding:12px 14px; cursor:pointer; line-height:1.45; font-size:16px; gap:12px; justify-content:space-between; border-radius:7px }
+#results li[aria-selected=true] { background:var(--tint); color:var(--accent) }
+#results li span,.search-guide { font-size:13px; color:var(--muted) }
+.search-guide { padding:13px 22px; gap:24px; border-top:1px solid var(--line) }
+#no-results { padding:38px 22px; color:var(--muted) }
+
+@media (max-width:1000px) {
+  .main-container { margin-top:40px; padding:48px 5.5vw 30px }
+  .profile-container { gap:4.5vw }
+  .portrait { width:27vw; height:27vw }
 }
-
-h1 {
-  font-size: 2.8em;          
-  margin-top: 0;             
-  letter-spacing: -0.02em;
+@media (max-width:840px) {
+  .main-container { width:calc(100% - 44px); padding:42px 5vw 26px }
+  body { font-size:17px }
+  .news li { grid-template-columns:96px 1fr }
 }
-
-h3 {
-  font-size: 2em;
-  border-bottom: 1px solid #f1f1f1; 
-  padding-bottom: 8px;
+@media (max-width:768px) {
+  .main-container { max-width:610px; margin:26px auto; padding:34px 6vw 24px }
+  .profile-container { flex-direction:column; text-align:center; gap:26px; margin-bottom:30px }
+  .portrait { width:min(215px,58vw); height:min(215px,58vw) }
+  #now { padding-top:24px }
+  #now h2 { font-size:21px }
+  .navbar-inner { padding:0 12px }
+  .navbar a,.navbar button { min-width:40px }
+  #search-button kbd { display:none }
+  #search-button { padding:2px 0 0; margin-left:0 }
+  footer { margin-top:27px; padding-top:18px }
 }
-
-/* 4. Links */
-a {
-color: #2980b9;
-text-decoration: none;
-border-bottom: 1px solid transparent;
-transition: border-bottom 0.2s;
+@media (max-width:540px) {
+  .main-container { width:calc(100% - 30px); margin:20px auto; padding:28px 5.5vw 20px }
+  body { font-size:16px }
+  .news li { grid-template-columns:1fr; gap:3px }
+  .news li+li { margin-top:17px }
+  .news time { font-size:14px }
+  .navbar-inner { min-height:50px }
+  .navbar a,.navbar button { min-width:clamp(30px,9.2vw,42px); height:50px }
+  .brand { font-size:clamp(15px,4.5vw,18px) }
+  .cv-link { font-size:15px }
+  .navbar svg { width:18px; height:18px }
+  .search-box { gap:9px; padding:16px 13px }
+  .search-box input { font-size:16px }
+  .search-guide { gap:15px; justify-content:space-between; padding:10px 13px }
+  #results li { padding:10px 8px; font-size:15px }
+  .search-guide,#results li span { font-size:12px }
 }
-
-a:hover {
-/* Standard text link hover: turns dark blue, and underline appears */
-border-bottom: 1px solid #2980b9; 
-color: #1c6fa4 !important; /* Slightly darker blue than default link color */
+@media (max-width:350px) {
+  .navbar-inner { padding:0 7px }
+  .main-container { padding-inline:14px }
+  .profile-text a[href*="/profile/"] { white-space:normal }
 }
-
-/* 5. Mobile Responsiveness */
-@media (max-width: 768px) {
-  .main-container {
-    padding: 30px;
-    width: 100%; /* Let max-width 1000px handle it */
-  }
-  h1 { font-size: 2em; }
+@media print {
+  .navbar,#particles-js,dialog,.skip { display:none!important }
+  .main-container { margin:0; padding:0; box-shadow:none; width:100% }
+  .sr-only { position:static; width:auto; height:auto; clip-path:none }
+  .intro { display:block }
+  .portrait { float:right; width:140px; height:140px; margin:0 0 16px 16px }
+  body,.main-container { color:#222; background:white }
+  a,.news time,footer { color:#333 }
 }
-
-/* 6. Navbar Tweaks */
-.navbar {
-/* Ensure a light grey background */
-background-color: #f0f0f0 !important; 
-font-size: 22px;
-
-/* NEW: Add a visible bottom border (e.g., 1px solid medium grey) */
-border-bottom: 1px solid #ccc;
-
-/* Re-add the shadow for a lifted look and clear separation */
-box-shadow: 0 2px 20px rgba(0,0,0,0.08); 
-
-/*fixing index*/
-/*position: relative; */
-z-index: 3; /* A higher z-index to stay on top */
-}
-
-/* Ensure the title and links contrast well with the grey background */
-.navbar-brand,
-.navbar-nav > li > a {
-padding-top: 15px !important; 
-padding-bottom: 15px !important;
-color: #333 !important; 
-  
-  /* ADD: Smooth transition for color change to look "realistic" */
-  transition: all 0.2s ease-in-out; /* Changed to 'all' to transition border too */
-}
-
-/* MODIFIED: Consistent dark blue hover state and blue underline for ALL navbar elements */
-.navbar-brand:hover, /* <-- Now including the title hover state */
-.navbar-nav > li > a:hover {
-/* Set color to dark blue */
-color: #1c6fa4 !important;
-/* Set underline to the standard link blue color */
-border-bottom: 1px solid #2980b9;
-background-color:#f0f0f0 !important; 
-}
-
-/* 7. Profile Layout Fixes */
-.profile-container {
-  display: flex; 
-  gap: 50px; 
-  align-items: flex-start;
-  /* Add explicit margin to ensure spacing is consistent with the Rmd file */
-  margin-top: 40px; 
-  margin-bottom: 60px;
-  
-  /*fixing index */
-  position: relative;
-  z-index: 2;
-}
-
-.profile-image {
-  flex: 0 0 auto; /* Ensure image section doesn't grow */
-}
-
-.profile-text {
-  flex: 1; /* Allow text to take up remaining space */
-  font-family: 'Inter', sans-serif;
-  color: #333;
-  line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-  .profile-container { 
-    /* Stack the image and text vertically on small screens */
-    flex-direction: column; 
-    align-items: center; 
-    text-align: center; 
-  }
-  .profile-image { 
-    margin-bottom: 20px; 
-  }
-}
-
